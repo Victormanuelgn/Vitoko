@@ -101,6 +101,21 @@ npx skills add <owner/repo@skill> -g -y
 
 The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
 
+## Running the CLI in a Claude Code cloud session
+
+Outbound HTTPS in a cloud session goes through an egress proxy, and Node's
+built-in `fetch` ignores `HTTPS_PROXY`. Without a flag the CLI fails silently
+and reports `No skills found` for every query. Prefix every invocation:
+
+```bash
+NODE_USE_ENV_PROXY=1 npx -y skills@latest find <query>
+NODE_USE_ENV_PROXY=1 npx -y skills@latest add <owner/repo@skill> -g -y
+```
+
+The environment must also allow both `skills.sh` and `www.skills.sh`
+(`skills.sh` answers 308 and redirects to the `www` host). If either is
+blocked, ask for it with `update_environment` / `add_allowed_hosts`.
+
 ## Common Skill Categories
 
 When searching, consider these common categories:
